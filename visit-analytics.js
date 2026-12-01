@@ -25,10 +25,20 @@
       ad_user_data: 'denied', ad_personalization: 'denied'
     });
     window.gtag('js', new Date());
+    // Never send invitation tokens, user IDs, query strings, hashes or personal
+    // wedding details to GA4. Only the public app path is measured.
+    const safePage = location.origin + location.pathname;
     window.gtag('config', measurementId, {
-      send_page_view: true,
+      send_page_view: false,
+      page_location: safePage,
+      page_referrer: '',
       allow_google_signals: false,
       allow_ad_personalization_signals: false
+    });
+    window.gtag('event', 'page_view', {
+      page_location: safePage,
+      page_referrer: '',
+      page_title: 'NajinDan'
     });
     const script = document.createElement('script');
     script.async = true;
@@ -60,7 +70,7 @@
     banner.setAttribute('aria-label', 'Nastavitve analitike');
     banner.innerHTML =
       '<div class="nd-analytics-copy"><strong>Obiski NajinDan</strong>' +
-      '<p>Ali dovoliš anonimno statistiko obiskov prek Google Analytics? ' +
+      '<p>Ali dovoliš statistiko obiskov prek Google Analytics? ' +
       'To je neobvezno in ne vpliva na uporabo aplikacije. ' +
       '<a href="./politika-zasebnosti.html">Več o zasebnosti</a>.</p></div>' +
       '<div class="nd-analytics-actions">' +

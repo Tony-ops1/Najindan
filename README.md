@@ -15,6 +15,16 @@ Spletna aplikacija za načrtovanje poroke v slovenščini. Deluje v brskalniku t
 - Izvoz in uvoz podatkov v JSON
 - **Fotografije:** zasebna galerija na uporabnikovem Google Drive (po ločenem dovoljenju)
 
+## Statistika obiskov (Google Analytics 4)
+
+Obiski aplikacije se spremljajo z obstoječim GA4 merilnim ID-jem `G-2PHV2MX6Z4`. Datoteka `visit-analytics.js` se zažene na vstopni strani, vendar **Googlove analitične skripte ne naloži in ne pošilja dogodkov, dokler obiskovalec ne izbere »Dovolim«**. Zavrnitve so prav tako shranjene lokalno. Odločitev je mogoče spremeniti prek povezave **Analitika obiskov** v nogi aplikacije ali na strani o zasebnosti.
+
+Štejejo se obiski/sesije ter ogledi v Google Analytics (na zahtevo uporabnika in glede na nastavitev GA4). Samodejno se zabeleži samo javni URL aplikacije brez parametrov: **povezave za poročna povabila in zasebni podatki niso vključeni**. Ne gre za javni števec. Lastnik z dostopom do povezane lastnosti si statistiko ogleda na <https://analytics.google.com/> v poročilih **Reports → Acquisition (Sessions)** oziroma **Engagement → Pages and screens (Views)**.
+
+- Statistika **ni za nazaj**: začne se šele po objavi in dovoljenju posameznega obiskovalca.
+- Zavrnjeni in tehnično blokirani obiski niso vključeni; dejansko število vseh obiskov je lahko višje.
+- `firebase-config.js` vsebuje Measurement ID, ki mora ustrezati konfiguriranemu toku GA4 v pravilni Google Analytics lastnosti.
+
 ## 💍 Skupna poroka za ženina in nevesto
 
 **Lastnik** se prijavi z Googlom, odpre **Nastavitve → Skupna poroka**, vpiše partnerjev Google e-poštni naslov in izbere **Pripravi povabilo**. Aplikacija ustvari varno povezavo, ki velja **6 dni**. Lastnik jo lahko kopira ali odpre pripravljeno e-pošto (aplikacija e-pošte ne pošlje sama). **Povabljeni** odpre povezavo, se prijavi s *točno tem Google računom*, nato v nastavitvah klikne **Sprejmi povabilo**.
